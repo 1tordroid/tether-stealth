@@ -6,16 +6,18 @@
 
 ## Made for unlimited plans
 
+**Download paused.** Some virus scanners flag one bundled open-source program. We are rebuilding it from source and will publish a new version.
+
 For people who share their own unlimited data and stay inside the fair-use limit. Some providers slow the speed down when they notice a hotspot. Tether Stealth is made to keep your provider from noticing it, so that your speed is not cut for sharing. The data meter warns you before your limit. It depends on the provider, so we can't promise it for everyone. Your plan's terms may limit tethering, so please check yours.
 
 <p align="center">
-  <a href="https://github.com/1tordroid/tether-stealth/releases/latest"><img src="https://tordroid.com/b/version-1.4.1-1550c8?style=flat&labelColor=0b1f4d" alt="Version 1.4.1"></a>
+  <img src="https://tordroid.com/b/version-1.4.1-1550c8?style=flat&labelColor=0b1f4d" alt="Version 1.4.1">
   <img src="https://tordroid.com/b/Android-12%2B-1550c8?style=flat&labelColor=0b1f4d" alt="Android 12 or newer">
   <img src="https://tordroid.com/b/needs-root-1550c8?style=flat&labelColor=0b1f4d" alt="Needs root">
   <a href="https://github.com/1tordroid/tether-stealth/releases"><img src="https://tordroid.com/badge/tether-stealth.svg" alt="Downloads till date"></a>
 </p>
 
-<p align="center"><a href="https://github.com/1tordroid/tether-stealth/releases/latest"><b>Download</b></a> · <a href="#install">Install</a> · <a href="module/changelog.md">What is new</a> · <a href="https://github.com/1tordroid/tether-stealth/issues">Report a problem</a> · <a href="https://tordroid.com/tether-stealth/">Website</a></p>
+<p align="center"><a href="#install">Install</a> · <a href="module/changelog.md">What is new</a> · <a href="https://github.com/1tordroid/tether-stealth/issues">Report a problem</a> · <a href="https://tordroid.com/tether-stealth/">Website</a></p>
 
 <p align="center">
   <img src="docs/look/light-home.webp" width="24%" alt="Light: the hotspot works, and the four modes">
@@ -56,7 +58,7 @@ For people who share their own unlimited data and stay inside the fair-use limit
 
 ## Install
 
-1. Download `TetherStealth-v1.4.1-arm64.zip` from the [newest release](https://github.com/1tordroid/tether-stealth/releases/latest).
+1. Download the module ZIP. This is paused at the moment, see the note at the top.
 2. Install it in your root manager and restart the phone.
 3. Open the app "Tether Stealth" and allow root for it in your root manager.
 
