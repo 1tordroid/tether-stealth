@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="page">#0F1217</color><color name="panel">#1A1F27</color><color name="ink">#E8EBF0</color><color name="ink_soft">#A2ACBA</color>
+    <color name="hero_ok">#1A49A8</color><color name="hero_wait">#262D38</color><color name="hero_bad">#8E261C</color><color name="on_wait">#E8EBF0</color>
+    <color name="line">#343C48</color><color name="accent">#8FB3FF</color><color name="alarm">#FF9A8A</color>
+    <bool name="light_bars">false</bool>
+    <style name="Ask" parent="android:Theme.DeviceDefault.Dialog.Alert"><item name="android:windowBackground">@drawable/ask_back</item>
+        <item name="android:colorAccent">@color/accent</item><item name="android:textColorPrimary">@color/ink</item><item name="android:textColorSecondary">@color/ink_soft</item></style>
+</resources>

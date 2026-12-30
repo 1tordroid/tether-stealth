@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tether Stealth</string>
+    <string name="kill_switch">Kill switch</string>
+    <string name="kill_help">Blocks hotspot devices whenever WARP is down. The phone itself stays online</string>
+    <string name="share_ask">The file holds the module\'s log and settings, Android\'s hotspot messages, firewall rules, network addresses and the phone model. Long numbers, hardware addresses, mail addresses and keys are taken out. Send it only to somebody you trust.</string><string name="share_go">Share</string>
+    <string name="route_head">Way to the internet</string>
+    <string name="warp_note">The first use of WARP, also in Auto, creates a WARP account and accepts Cloudflare\'s terms. No mode takes the VPN slot, so your VPN app keeps working.</string>
+    <string name="st_devices">Devices</string><string name="st_phone">Phone</string><string name="st_internet">Internet</string>
+    <string name="meter_of">of %1$d GB, since %2$s</string><string name="meter_since">since %s, no limit set</string>
+    <string name="mode_auto">Auto</string>
+    <string name="mode_auto_help">ByeDPI first, WARP when ByeDPI is not enough</string>
+    <string name="mode_now">Hotspot devices go out through: %1$s</string>
+    <string name="now_warp">WARP</string><string name="now_byedpi">ByeDPI</string><string name="now_none">Direct</string>
+    <string name="mode_off">Off</string>
+    <string name="mode_off_help">Only the TTL is fixed</string>
+    <string name="warp">Cloudflare WARP</string>
+    <string name="warp_help">Encrypted tunnel. ByeDPI steps in when it is down</string>
+    <string name="dpi">ByeDPI</string>
+    <string name="dpi_help">Gets past simple website blocks, without an account</string>
+    <string name="auto">Start hotspot after a restart</string>
+    <string name="auto_help">Turns your saved Wi-Fi hotspot on about half a minute after the phone has started</string>
+    <string name="controls">Switches</string>
+    <string name="meter">Mobile data this cycle</string>
+    <string name="meter_off">Counts all mobile data of this phone, hotspot included. Set your limit and it warns you at 80 and 95 percent.</string>
+    <string name="meter_on">Turn on the data meter</string>
+    <string name="meter_value">%1$s of %2$d GB, since %3$s</string>
+    <string name="meter_value_none">%1$s since %3$s. No limit set, so there are no warnings.</string>
+    <string name="meter_set">Set a limit</string>
+    <string name="meter_help">Enter the fair-use limit of your unlimited plan, or the GB you paid for. 4G and 5G are counted together. The app cannot see which plan you bought.</string>
+    <string name="carrier_unknown">this SIM</string>
+    <string name="known">Known for %1$s:</string>
+    <string name="known_none">No fair-use limit is known for %1$s. Look in your plan or your carrier\'s app.</string>
+    <string name="known_official">%1$s: %2$d GB per %3$s, from the carrier. Checked %4$s. Plans differ, so compare it with yours.\n%5$s</string>
+    <string name="known_reported">%1$s: %2$d GB per %3$s, reported by another site, not confirmed by the carrier. Checked %4$s. Plans differ, so compare it with yours.\n%5$s</string>
+    <string name="use_limit">Use %1$d GB (%2$s)</string>
+    <string name="hint_known">A fair-use limit is known for %1$s. Tap below to see it.</string>
+    <string name="hint_other_sim">This limit was set for another carrier. Check it for this SIM.</string>
+    <string name="hint_changed">The known limit for %1$s has changed. Check yours.</string>
+    <string name="meter_change">Change limit</string>
+    <string name="meter_limit">Limit in GB, empty for none</string>
+    <string name="meter_day">Day of the month your bill cycle or pack starts (1 to 31). Prepaid: change it with each new pack.</string>
+    <string name="meter_bad">Enter a limit from 1 to 100000 and a day from 1 to 31.</string>
+    <string name="conflicts">Possible conflicts</string>
+    <string name="more">Help</string>
+    <string name="share_logs">Share logs</string>
+    <string name="panic">Restore normal hotspot</string>
+    <string name="panic_help">Something does not work? This takes every rule of the module away until the next restart.</string>
+    <string name="panic_ask">Removes every rule of the module until the next restart. Your hotspot stays on.</string>
+    <string name="enable">Turn the module on again</string>
+    <string name="enable_done">Done. Restart the phone to start the module.</string>
+    <string name="about">Privacy and licences</string>
+    <string name="how">How it works</string>
+    <string name="how_text">Your phone gives internet to other devices over Wi-Fi hotspot, USB or Bluetooth.\n\nNothing here takes the VPN slot of your phone, in any mode. Your own VPN app can run at the same time.\n\nThe module sets the hop count (TTL) of that traffic to one fixed value, for IPv4 and IPv6.\n\nThen you choose. ByeDPI, the default, changes how web connections start, so that simple website blocks do not see them. WARP sends hotspot traffic through an encrypted Cloudflare tunnel.\n\nIn Auto, the module tests a few sites every half hour. It stays with ByeDPI while they open and uses WARP while one of them does not. If WARP cannot connect, ByeDPI takes over.\n\nWith the kill switch on, hotspot devices are blocked whenever WARP is down, while the phone itself stays online.\n\nWith the hotspot off, the tunnel sleeps. If a start of the phone fails, the module switches itself off.</string>
+    <string name="about_text">This app sends no data about you to its maker. It asks GitHub for the newest version and the public list of carrier limits, never naming your carrier, downloads an update only when you tap Update, and reads the status and data counters on this phone.\n\nLogs leave the phone only when you share them. They contain network addresses, so share them only with people you trust.\n\nWhile the hotspot is on, the module checks the connection with 1.1.1.1, 8.8.8.8 and a Google test page. In Auto it also opens Wikipedia, Telegram, Signal, Discord, YouTube and X every half hour. With WARP it registers this phone at Cloudflare.\n\nWARP is a Cloudflare service with its own terms and privacy policy. Your mobile plan\'s rules and data limits still apply.\n\nTether Stealth is made by Tordroid (tordroid.com, github.com/1tordroid). It is free for noncommercial use under the PolyForm Noncommercial License 1.0.0 and comes without warranty. Commercial use needs permission from Tordroid.\n\nIt includes wireguard-tools (GPL-2.0), wireguard-go, wgcf and ByeDPI (MIT). WireGuard is a registered trademark of Jason A. Donenfeld. This project is not made by or connected with Cloudflare.</string>
+    <string name="version">Version %s</string>
+    <string name="version_unofficial">Version %s, not an official build</string>
+    <string name="save">Save</string><string name="cancel">Cancel</string><string name="ok">OK</string>
+    <string name="working">Working…</string>
+    <string name="failed">That did not work. Check that the module is installed and that this app has root access in your root manager.</string>
+
+    <string name="s_unknown">No connection to the module</string>
+    <string name="s_unknown_d">Install the module, restart the phone, and allow root access for this app in KernelSU, APatch or Magisk.</string>
+    <string name="s_working">Hotspot is working</string>
+    <string name="s_working_d">TTL is fixed and traffic was checked a moment ago.</string>
+    <string name="s_idle">Ready, hotspot is off</string>
+    <string name="s_idle_d">The module starts by itself as soon as you turn the hotspot on.</string>
+    <string name="s_starting">Starting</string>
+    <string name="s_starting_d">This takes up to a minute after the hotspot comes on.</string>
+    <string name="s_restart">Not running</string>
+    <string name="s_restart_d">Restart the phone to start the module.</string>
+    <string name="s_offline">No internet on the phone</string>
+    <string name="s_offline_d">It goes on by itself when the signal is back.</string>
+    <string name="s_warp_down">WARP is down</string>
+    <string name="s_warp_down_d">Hotspot devices use the direct connection. WARP is tried again by itself.</string>
+    <string name="s_blocked">Hotspot devices are blocked</string>
+    <string name="s_blocked_d">WARP is down and the kill switch is on. Turn the kill switch off, or choose WARP or Auto.</string>
+    <string name="s_rolled_back">Rules were removed for safety</string>
+    <string name="s_rolled_back_d">The phone lost its connection with the rules on. The module starts again by itself in a few minutes.</string>
+    <string name="s_disabled">Module is switched off</string>
+    <string name="s_disabled_d">The last restart did not finish, so the module turned itself off.</string>
+
+    <string name="ch_problems">Hotspot problems</string>
+    <string name="ch_data">Data limit</string>
+    <string name="data_alert">%1$d percent of your mobile data limit is used</string>
+    <string name="check_update">Check for updates</string>
+    <string name="update_title">Update available: %s</string>
+    <string name="update_text">The app downloads the whole module, checks that it comes from Tordroid and installs it through your root manager. Your settings stay. A restart finishes it.</string>
+    <string name="update">Update</string><string name="exit">Exit</string><string name="update_page">What is new</string>
+    <string name="update_none">You have the newest version.</string>
+    <string name="update_unknown">GitHub did not answer. Try again later.</string>
+    <string name="update_loading">Downloading %d%%</string>
+    <string name="update_installing">Installing…</string>
+    <string name="update_failed">The update was not installed, and the version you have stays. Try again, or download the zip from the release page and install it in your root manager.</string>
+    <string name="restart_title">%s is installed</string>
+    <string name="restart_text">Restart the phone to use the new version. Until then the old one keeps running.</string>
+    <string name="restart_now">Restart now</string><string name="later">Later</string>
+</resources>

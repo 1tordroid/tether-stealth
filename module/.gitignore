@@ -1,0 +1,13 @@
+dl/
+bin/*.tmp
+*.o
+*.tar.gz
+*.zip
+.cache/
+module/bin/wgcf-account*
+**/wgcf-account.toml
+**/wgcf-profile.conf
+**/warp.conf
+**/warp-runtime.conf
+**/*.private
+**/private.key

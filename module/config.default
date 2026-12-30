@@ -1,0 +1,45 @@
+# Tether Stealth — default config (/data/adb/tether_stealth/config)
+
+TTL_VALUE=64
+TTL_INCOMING=65
+
+# Four modes, set together by the app or "tsctl mode": byedpi = 0 0 1, warp = 0 1 1, auto = 1 1 1, off = 0 0 0
+AUTO_MODE=0
+WARP_ENABLED=0
+# tether = clients only (coexists with phone VpnService apps). all = whole device (can fight VPN apps)
+ROUTE_MODE=tether
+MTU=1280
+WARP_ENDPOINT=engage.cloudflareclient.com:2408
+WARP_ENDPOINT_FALLBACK=162.159.192.1:2408
+WG_BACKEND=auto
+IPV6_MODE=block
+# Action button toggles this instantly. ON = block tether if WARP down (phone traffic never blocked)
+KILL_SWITCH=0
+
+# ByeDPI (ciadpi). Auto-runs only when WARP is down. Transparent, no VPN permission.
+DPI_ENABLED=1
+DPI_ARGS="--split 1 --disorder 1 --auto=torst"
+DPI_SCOPE=tether
+DPI_PORTS=80,443
+DPI_PORT=1080
+
+# Auto uses WARP only while ByeDPI cannot open one of these. The control page must open everywhere.
+AUTO_TEST_URLS="https://www.wikipedia.org/ https://telegram.org/ https://signal.org/ https://discord.com/ https://www.youtube.com/ https://x.com/"
+AUTO_CONTROL_URL=https://www.gstatic.com/generate_204
+# 1 = turn the saved Wi-Fi hotspot on after every restart
+#AUTO_HOTSPOT=0
+
+MOBILE_IFACES="rmnet_data+ rmnet+ ccmni+ wwan+ sipa_eth+"
+TETHER_IFACES="rndis+ ncm+ usb+ wlan+ ap+ swlan+ SoftAp+ bt-pan"
+WG_IFACE=warp0
+
+WATCH_INTERVAL_SEC=12
+WATCHDOG_FAIL_SEC=45
+WATCHDOG_PROBE_SEC=5
+WATCHDOG_BACKOFF_SEC=120
+# Wait this long before trying WARP again after a failure
+WARP_RETRY_SEC=60
+HEALTHY_DELAY_SEC=60
+DISABLE_TETHER_OFFLOAD=1
+DISABLE_DUN=1
+LOG_MAX_BYTES=262144

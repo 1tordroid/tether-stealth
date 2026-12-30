@@ -1,0 +1,19 @@
+name: Problem
+description: Something does not work
+body:
+  - type: input
+    attributes: { label: Phone and Android version }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Root manager and its version }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Module version and mode (Auto, ByeDPI, WARP, Off) }
+    validations: { required: true }
+  - type: dropdown
+    attributes: { label: Way of sharing, options: [Wi-Fi hotspot, USB, Bluetooth, Not related] }
+  - type: textarea
+    attributes: { label: What happens, and what did you expect }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Log lines, description: "Remove app names and network addresses you do not want to show." }

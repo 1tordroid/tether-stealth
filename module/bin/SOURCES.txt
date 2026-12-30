@@ -1,0 +1,31 @@
+Bundled arm64 programs
+======================
+wg 1.0.20260223 — https://git.zx2c4.com/wireguard-tools
+  Commit:  ba8556ce45c230906041a1a04450b7b638057917, source unchanged
+  License: GPL-2.0
+  Build:   in src/, Android NDK 29.0.14206865:
+           clang --target=aarch64-linux-android26 -O2 -fPIE -pie -fstack-protector-strong -D_FORTIFY_SOURCE=2
+           -mbranch-protection=standard -std=gnu99 -D_GNU_SOURCE -DRUNSTATEDIR="/data/adb/tether_stealth/run"
+           -isystem uapi/linux -s -Wl,-z,relro,-z,now -Wl,-z,noexecstack -Wl,-z,max-page-size=16384 -o wg *.c
+  SHA-256: 48c79467f2063d1a3747d42858350b94dff25ff84b08c920f10bb0047949a123
+
+wgcf v2.3.1 — https://github.com/ViRb3/wgcf
+  Commit:  de6bba7147dc965a1b8e4de113a709750697ccea, with newer libraries:
+           go get golang.org/x/crypto@v0.62.0 golang.org/x/net@v0.65.0 golang.org/x/sys@v0.51.0
+           github.com/andybalholm/brotli@v1.3.0 github.com/klauspost/compress@v1.21.0 && go mod tidy
+  License: MIT
+  Build:   Go 1.27.5, NDK 29.0.14206865 (android31): GOOS=android GOARCH=arm64 CGO_ENABLED=1 go build -trimpath -ldflags "-s -w"
+  SHA-256: 723fc96d94660294f904d80718b41c9610be829ff634dfd451f38196bf41093b
+
+wireguard-go 0.0.20250522 — https://git.zx2c4.com/wireguard-go
+  Commit:  b3bc704ef0ee21a36298601a9e1e5ff90377ac52, with newer libraries:
+           go get golang.org/x/crypto@v0.62.0 golang.org/x/net@v0.65.0 golang.org/x/sys@v0.51.0 && go mod tidy
+  License: MIT
+  Build:   Go 1.27.5: GOOS=linux GOARCH=arm64 CGO_ENABLED=0 go build -trimpath
+           -ldflags "-s -w -X golang.zx2c4.com/wireguard/ipc.socketDirectory=/data/adb/tether_stealth/run/wireguard"
+  SHA-256: 032353fe2e80127ef4c682b118ebae00df0c4bea314cc73d751f9c4427b71036
+
+ciadpi (ByeDPI) v0.17.3 — https://github.com/hufrea/byedpi/releases (ciadpi-aarch64)
+  License: MIT
+  Build:   the project's own static aarch64 file
+  SHA-256: a1a27de042a46084c78db34cfd9ca2a0dff7c9b3d0574942480f268d54569ca4

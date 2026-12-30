@@ -1,0 +1,85 @@
+#!/system/bin/sh
+# shellcheck shell=sh
+MODDIR="/data/adb/modules/tether_stealth_warp"
+for _d in /data/adb/modules/tether_stealth_warp /data/adb/modules_update/tether_stealth_warp; do
+  [ -f "$_d/module.prop" ] && MODDIR="$_d" && break
+done
+export MODDIR TS_MODDIR="$MODDIR"
+# shellcheck source=/dev/null
+. "$MODDIR/lib/common.sh"
+ts_mkdirs
+ts_load_config
+
+ts_apply_kill() {
+  ts_kill_apply
+  sh "$MODDIR/scripts/dpi.sh" reapply >/dev/null 2>&1 || true
+  sh "$MODDIR/scripts/status.sh" >/dev/null 2>&1 || true
+}
+
+# "toggle" follows the setting, not the live state: a WARP that cannot connect can still be turned off
+_want="${2:-}"
+if [ "$_want" = toggle ]; then
+  case "${1:-}" in kill) _cur=$KILL_SWITCH ;; warp) _cur=$WARP_ENABLED ;; dpi) _cur=$DPI_ENABLED ;; hotspot) _cur=$AUTO_HOTSPOT ;; *) _cur=0 ;; esac
+  if [ "$_cur" = 1 ]; then _want=off; else _want=on; fi
+fi
+
+cmd="${1:-status}"
+case "$cmd" in
+  status) sh "$MODDIR/scripts/status.sh"; [ -f "$TS_STATUS" ] && cat "$TS_STATUS" ;;
+  kill)
+    case "$_want" in
+      on|1) ts_cfg_set KILL_SWITCH 1; ts_apply_kill; echo "kill=on" ;;
+      off|0) ts_cfg_set KILL_SWITCH 0; ts_apply_kill; echo "kill=off" ;;
+      *) echo "usage: tsctl kill on|off|toggle"; exit 1 ;;
+    esac ;;
+  mode)
+    case "${2:-}" in
+      auto) _m="1 1 1" ;; byedpi) _m="0 0 1" ;; warp) _m="0 1 1" ;; off) _m="0 0 0" ;;
+      *) echo "mode=$(ts_mode)"; [ -z "${2:-}" ] && exit 0; echo "usage: tsctl mode auto|byedpi|warp|off"; exit 1 ;;
+    esac
+    # shellcheck disable=SC2086
+    set -- $_m
+    ts_cfg_set AUTO_MODE "$1"; ts_cfg_set WARP_ENABLED "$2"; ts_cfg_set DPI_ENABLED "$3"
+    rm -f "$TS_RUNDIR/warp.suspended" "$TS_RUNDIR/auto.state"
+    sh "$MODDIR/scripts/watcher.sh" tick; ts_load_config; echo "mode=$(ts_mode)" ;;
+  warp)
+    [ -n "$_want" ] && ts_cfg_set AUTO_MODE 0
+    case "$_want" in
+      on|1) ts_cfg_set WARP_ENABLED 1; rm -f "$TS_RUNDIR/warp.suspended"; sh "$MODDIR/scripts/warp.sh" up; sh "$MODDIR/scripts/dpi.sh" reapply; sh "$MODDIR/scripts/status.sh" ;;
+      off|0) ts_cfg_set WARP_ENABLED 0; sh "$MODDIR/scripts/warp.sh" down; sh "$MODDIR/scripts/dpi.sh" reapply; sh "$MODDIR/scripts/status.sh" ;;
+      *) echo "usage: tsctl warp on|off|toggle"; exit 1 ;;
+    esac ;;
+  dpi)
+    case "$_want" in
+      on|1) ts_cfg_set DPI_ENABLED 1; sh "$MODDIR/scripts/dpi.sh" start; sh "$MODDIR/scripts/status.sh" ;;
+      off|0) ts_cfg_set AUTO_MODE 0; ts_cfg_set DPI_ENABLED 0; sh "$MODDIR/scripts/dpi.sh" stop; sh "$MODDIR/scripts/status.sh" ;;
+      *) echo "usage: tsctl dpi on|off|toggle"; exit 1 ;;
+    esac ;;
+  hotspot)
+    case "$_want" in
+      on|1) ts_cfg_set AUTO_HOTSPOT 1; sh "$MODDIR/scripts/status.sh"; echo "hotspot after a restart=on" ;;
+      off|0) ts_cfg_set AUTO_HOTSPOT 0; sh "$MODDIR/scripts/status.sh"; echo "hotspot after a restart=off" ;;
+      now) sh "$MODDIR/scripts/autohotspot.sh" now ;;
+      *) echo "usage: tsctl hotspot on|off|toggle|now"; exit 1 ;;
+    esac ;;
+  logs) sh "$MODDIR/scripts/debug.sh" share ;;
+  bundle) sh "$MODDIR/scripts/debug.sh" bundle "${2:-new}" ;;
+  update)
+    # usage: tsctl update <sha256>: installs the zip that the app has downloaded and checked
+    setsid sh "$MODDIR/scripts/update.sh" "${2:-}" > "$TS_DATADIR/update.log" 2>&1 </dev/null &
+    wait $!; exit $? ;;
+  conflicts) sh "$MODDIR/scripts/conflicts.sh" ;;
+  panic)
+    sh "$MODDIR/scripts/watcher.sh" stop 2>/dev/null || true
+    sh "$MODDIR/scripts/watchdog.sh" stop 2>/dev/null || true
+    sh "$MODDIR/scripts/cleanup.sh" all "tsctl-panic"
+    rm -f "$TS_DATADIR/watchdog-rolled-back"
+    echo restart_needed > "$TS_DATADIR/watchdog.state"
+    sh "$MODDIR/scripts/status.sh"; echo "panic=done" ;;
+  enable|reenable)
+    rm -f "$MODDIR/disable" "$TS_DATADIR/disable" "$TS_DATADIR/disabled.reason"
+    rm -f "$MODDIR/boot_counter" "$MODDIR/healthy"; echo 0 > "$MODDIR/boot_counter"
+    echo restart_needed > "$TS_DATADIR/watchdog.state"; sh "$MODDIR/scripts/status.sh" >/dev/null 2>&1 || true
+    echo "enabled — reboot to start" ;;
+  *) echo "tsctl status|mode auto/byedpi/warp/off|kill on/off|warp on/off|dpi on/off|hotspot on/off/now|logs|bundle new/last|update|conflicts|panic|enable"; exit 1 ;;
+esac

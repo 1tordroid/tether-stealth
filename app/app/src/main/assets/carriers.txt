@@ -1,0 +1,12 @@
+# Known fair-use limits of "unlimited" phone plans. They cover ALL mobile data of the phone, not only the hotspot.
+# One line per plan: Android carrier id | plan | GB | period | official or reported | source | date checked | note
+# Carrier ids: https://android.googlesource.com/platform/packages/providers/TelephonyProvider/+/main/assets/latest_carrier_id/
+# "official" only if the carrier's own page shows the number. Leave a carrier out when no number is known.
+1961|Unlimited 5G|300|30 days|reported|https://www.ibtimes.co.in/airtel-clarifies-unlimited-5g-data-cannot-be-shared-via-mobile-hotspot-300gb-fair-usage-limit-903943|2026-12-30|Hotspot data is reported to come from the normal data of the plan, not from the unlimited part.
+802|Unlimited 5G|300|28 days|reported|https://english.lokshahi.com/business/jio-truly-offers-unlimited-5g-while-airtel-and-vi-impose-fup-limits-what-customers-need-to-know|2026-12-30|
+1963|Unlimited 5G|300|28 days|reported|https://english.lokshahi.com/business/jio-truly-offers-unlimited-5g-while-airtel-and-vi-impose-fup-limits-what-customers-need-to-know|2026-12-30|
+2378|Unlimited 5G|300|28 days|reported|https://english.lokshahi.com/business/jio-truly-offers-unlimited-5g-while-airtel-and-vi-impose-fup-limits-what-customers-need-to-know|2026-12-30|
+2|Unlimited data|600|month|reported|https://www.4g.co.uk/unlimited-data/|2026-12-30|
+718|Unlimited data|600|month|reported|https://www.4g.co.uk/unlimited-data/|2026-12-30|
+1492|Unlimited data|650|month|official|https://www.o2.co.uk/termsandconditions/mobile/unlimited-tariff-terms|2026-12-30|O2 may look at your use if you pass this twice within 6 months.
+28|Unlimited data|600|month|reported|https://www.4g.co.uk/unlimited-data/|2026-12-30|

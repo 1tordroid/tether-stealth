@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Tether Stealth</title>
+<style>
+ body{font-family:system-ui,sans-serif;margin:1rem;background:#0b1220;color:#e8eefc}
+ h1{font-size:1.15rem;margin:0 0 .5rem}
+ .card{background:#152238;padding:1rem;border-radius:12px;margin:.7rem 0}
+ .row{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin:.45rem 0}
+ button,toggle-btn{background:#2a6df4;color:#fff;border:0;border-radius:10px;padding:.55rem .9rem;font-weight:600}
+ button.secondary{background:#334155}
+ button.danger{background:#b91c1c}
+ #live{font-size:.95rem;line-height:1.4;white-space:pre-wrap}
+ .ok{color:#6dffb0} .warn{color:#ffd36d} .bad{color:#ff8e8e}
+ small{opacity:.75}
+ select{font:inherit;min-height:44px;padding:0 .75rem;border-radius:.6rem}
+ ol{margin:.5rem 0 0;padding-left:1.3rem;line-height:1.45}
+ #news{white-space:pre-wrap;line-height:1.45;max-height:22rem;overflow:auto;margin-top:.5rem}
+</style>
+</head>
+<body>
+<h1>Tether Stealth</h1>
+<div class="card"><div id="live">Loading status…</div></div>
+<div class="card">
+  <div class="row"><span>🔒 Kill switch</span><button id="kill" onclick="run('kill')">Toggle</button></div>
+  <div class="row"><label for="mode">Mode</label><select id="mode" onchange="run('mode '+this.value)"><option value="auto">Auto</option><option value="byedpi">ByeDPI</option><option value="warp">WARP</option><option value="off">Off</option></select></div>
+  <div class="row"><span>Start hotspot after a restart</span><button class="secondary" onclick="run('hotspot')">Toggle</button></div>
+  <div class="row"><span>Share logs</span><button class="secondary" onclick="run('logs')">Share</button></div>
+  <div class="row"><span>Panic restore</span><button class="danger" onclick="run('panic')">Panic</button></div>
+  <div class="row"><span>Re-enable</span><button class="secondary" onclick="run('enable')">Enable</button></div>
+</div>
+<div class="card"><b>How it works</b><ol><li>Your phone gives internet to other devices over Wi-Fi hotspot, USB or Bluetooth.</li><li>Nothing here takes the VPN slot of your phone, in any mode. Your own VPN app can run at the same time.</li><li>The module sets the hop count (TTL) of that traffic to one fixed value, for IPv4 and IPv6.</li><li>Then you choose. ByeDPI, the default, changes how web connections start, so that simple website blocks do not see them. WARP sends hotspot traffic through an encrypted Cloudflare tunnel.</li><li>In Auto, the module tests a few sites every half hour. It stays with ByeDPI while they open and uses WARP while one of them does not. If WARP cannot connect, ByeDPI takes over.</li><li>With the kill switch on, hotspot devices are blocked whenever WARP is down, while the phone itself stays online.</li><li>With the hotspot off, the tunnel sleeps. If a start of the phone fails, the module switches itself off.</li></ol></div>
+<div class="card"><b>What is new</b><div id="news">Loading…</div></div>
+<p>Made by Tordroid<br><small>tordroid.com · github.com/1tordroid<br>Free for noncommercial use. Includes WireGuard, wgcf and ByeDPI. WireGuard is a registered trademark of Jason A. Donenfeld. Not made by or connected with Cloudflare.</small></p>
+<p><small>Action button = instant kill-switch. Magisk: use KsuWebUI / MMRL for this page, or <code>tsctl</code>.</small></p>
+<script>
+async function exec(cmd){
+  let err='no ksu.exec';
+  try{
+    if(typeof ksu!=='undefined' && ksu.exec){
+      return await new Promise((resolve)=>{
+        const cb='cb_'+Math.random().toString(36).slice(2);
+        window[cb]=(code,stdout,stderr)=>{ resolve({code,stdout,stderr}); delete window[cb]; };
+        ksu.exec(cmd, JSON.stringify({cwd:'/'}), cb);
+      });
+    }
+  }catch(e){ err=e; }
+  return {code:1,stdout:'',stderr:String(err)};
+}
+// Full path: newer KernelSU versions mount /system/bin/tsctl only with an extra mount module
+const CTL='sh /data/adb/modules/tether_stealth_warp/system/bin/tsctl ';
+async function refresh(){
+  const r=await exec(CTL+'status');
+  document.getElementById('live').textContent=(r.stdout||r.stderr||'no status').trim();
+  const m=/^mode=(\w+)$/m.exec(r.stdout), s=document.getElementById('mode'); if(m && document.activeElement!==s) s.value=m[1];
+}
+async function run(what){
+  const map={
+    kill:'kill toggle',
+    hotspot:'hotspot toggle',
+    logs:'logs',
+    panic:'panic',
+    enable:'enable'
+  };
+  document.getElementById('live').textContent='Working…';
+  await exec(CTL+(map[what]||what));
+  await refresh();
+}
+exec('cat /data/adb/modules/tether_stealth_warp/changelog.md').then(r=>{ document.getElementById('news').textContent=(r.stdout||'Not available here.').replace(/^# Changelog\s*/,'').replace(/\*\*|`/g,'').replace(/^## /gm,'').trim(); });
+refresh();
+setInterval(refresh,5000);
+</script>
+</body>
+</html>

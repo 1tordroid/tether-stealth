@@ -1,0 +1,12 @@
+build/
+.gradle/
+.kotlin/
+.idea/
+local.properties
+*.jks
+*.keystore
+keystore.properties
+wgcf-account.toml
+wgcf-profile.conf
+module/app.apk
+*.zip

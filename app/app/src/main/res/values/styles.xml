@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="App" parent="android:Theme.DeviceDefault.DayNight">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowBackground">@color/page</item>
+        <item name="android:windowLightStatusBar">@bool/light_bars</item>
+        <item name="android:windowLightNavigationBar">@bool/light_bars</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:textColorPrimary">@color/ink</item>
+        <item name="android:textColorSecondary">@color/ink_soft</item>
+        <item name="android:alertDialogTheme">@style/Ask</item>
+    </style>
+    <style name="Ask" parent="android:Theme.DeviceDefault.Light.Dialog.Alert"><item name="android:windowBackground">@drawable/ask_back</item>
+        <item name="android:colorAccent">@color/accent</item><item name="android:textColorPrimary">@color/ink</item><item name="android:textColorSecondary">@color/ink_soft</item></style>
+    <style name="Text"><item name="android:layout_width">match_parent</item><item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginHorizontal">24dp</item><item name="android:textColor">@color/ink</item></style>
+    <style name="Big" parent="Text"><item name="android:fontFamily">sans-serif-medium</item><item name="android:textSize">30sp</item><item name="android:lineSpacingMultiplier">1.05</item></style>
+    <style name="Head" parent="Text"><item name="android:layout_marginTop">36dp</item><item name="android:layout_marginBottom">12dp</item>
+        <item name="android:fontFamily">sans-serif-medium</item><item name="android:textSize">18sp</item><item name="android:accessibilityHeading">true</item></style>
+    <style name="Body" parent="Text"><item name="android:textSize">14sp</item><item name="android:lineSpacingMultiplier">1.25</item><item name="android:textColor">@color/ink_soft</item></style>
+    <style name="Toggle" parent="Text"><item name="android:minHeight">56dp</item><item name="android:paddingVertical">10dp</item><item name="android:textSize">17sp</item><item name="android:lineSpacingMultiplier">1.15</item><item name="android:switchPadding">24dp</item></style>
+    <style name="Choice" parent="Toggle"><item name="android:layout_marginHorizontal">0dp</item><item name="android:minHeight">60dp</item><item name="android:paddingStart">8dp</item><item name="android:paddingEnd">8dp</item></style>
+    <style name="Quiet" parent="android:Widget.DeviceDefault.Button.Borderless"><item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item><item name="android:minHeight">48dp</item><item name="android:paddingStart">0dp</item><item name="android:gravity">start|center_vertical</item>
+        <item name="android:textAllCaps">false</item><item name="android:textSize">17sp</item><item name="android:textColor">@color/accent</item></style>
+    <style name="Row" parent="Quiet"><item name="android:layout_width">match_parent</item><item name="android:minHeight">56dp</item><item name="android:paddingStart">24dp</item><item name="android:paddingEnd">24dp</item>
+        <item name="android:background">@drawable/row_back</item><item name="android:textColor">@color/ink</item><item name="android:stateListAnimator">@null</item></style>
+</resources>
