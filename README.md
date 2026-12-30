@@ -4,6 +4,10 @@
 
 <p align="center"><b>Share your phone's internet over Wi-Fi hotspot, USB or Bluetooth with a fixed TTL. One root module and its app.</b></p>
 
+## Made for unlimited plans
+
+For people who share their own unlimited data and stay inside the fair-use limit. Some providers slow the speed down when they notice a hotspot. Tether Stealth is made to keep your provider from noticing it, so that your speed is not cut for sharing. The data meter warns you before your limit. It depends on the provider, so we can't promise it for everyone. Your plan's terms may limit tethering, so please check yours.
+
 <p align="center">
   <a href="https://github.com/1tordroid/tether-stealth/releases/latest"><img src="https://tordroid.com/b/version-1.4.1-1550c8?style=flat&labelColor=0b1f4d" alt="Version 1.4.1"></a>
   <img src="https://tordroid.com/b/Android-12%2B-1550c8?style=flat&labelColor=0b1f4d" alt="Android 12 or newer">
@@ -19,10 +23,6 @@
   <img src="docs/look/dark-home.webp" width="24%" alt="Dark: the hotspot works, and the four modes">
   <img src="docs/look/dark-more.webp" width="24%" alt="Dark: mobile data, switches and help">
 </p>
-
-## Made for unlimited plans
-
-For people who share their own unlimited data and stay inside the fair-use limit. Some providers slow the speed down when they notice a hotspot. Tether Stealth is made to keep your provider from noticing it, so that your speed is not cut for sharing. The data meter warns you before your limit. It depends on the provider, so we can't promise it for everyone. Your plan's terms may limit tethering, so please check yours.
 
 ## What makes it different
 
