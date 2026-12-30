@@ -20,6 +20,10 @@
   <img src="docs/look/dark-more.webp" width="24%" alt="Dark: mobile data, switches and help">
 </p>
 
+## Made for unlimited plans
+
+Some plans count hotspot data separately or slow it down, even when the phone's own data is unlimited. Tether Stealth gives shared traffic the same TTL as the phone's own, one common sign used to tell them apart. Your plan's fair-use limit still counts, and the data meter helps you stay inside it. Results depend on the carrier, and your plan's terms may limit tethering.
+
 ## What makes it different
 
 - **Never takes the VPN slot.** Everything runs inside the module, in every mode. Your own VPN app can run at the same time.
