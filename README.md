@@ -1,12 +1,24 @@
-<div align="center">
+<p align="center"><img src="docs/look/overview.webp" width="100%" alt="Tether Stealth at a glance: see the way it takes, Wi-Fi, USB and Bluetooth, know your data, pick a way or let Auto pick, updates when you say so, hotspot back after a restart"></p>
 
-# Tether Stealth
+<h1 align="center">Tether Stealth</h1>
 
-**Shares your phone's internet over Wi-Fi hotspot, USB or Bluetooth with the same TTL as the phone itself. One root module and its app.**
+<p align="center"><b>Share your phone's internet over Wi-Fi hotspot, USB or Bluetooth with a fixed TTL. One root module and its app.</b></p>
 
-[Download](https://github.com/1tordroid/tether-stealth/releases/latest) · [What is new](module/changelog.md) · [Report a problem](https://github.com/1tordroid/tether-stealth/issues) · [tordroid.com](https://tordroid.com)
+<p align="center">
+  <a href="https://github.com/1tordroid/tether-stealth/releases/latest"><img src="https://tordroid.com/b/version-1.4.1-1550c8?style=flat&labelColor=0b1f4d" alt="Version 1.4.1"></a>
+  <img src="https://tordroid.com/b/Android-12%2B-1550c8?style=flat&labelColor=0b1f4d" alt="Android 12 or newer">
+  <img src="https://tordroid.com/b/needs-root-1550c8?style=flat&labelColor=0b1f4d" alt="Needs root">
+  <a href="https://github.com/1tordroid/tether-stealth/releases"><img src="https://tordroid.com/badge/tether-stealth.svg" alt="Downloads till date"></a>
+</p>
 
-</div>
+<p align="center"><a href="https://github.com/1tordroid/tether-stealth/releases/latest"><b>Download</b></a> · <a href="#install">Install</a> · <a href="module/changelog.md">What is new</a> · <a href="https://github.com/1tordroid/tether-stealth/issues">Report a problem</a> · <a href="https://tordroid.com">tordroid.com</a></p>
+
+<p align="center">
+  <img src="docs/look/light-home.webp" width="24%" alt="Light: the hotspot works, and the four modes">
+  <img src="docs/look/light-more.webp" width="24%" alt="Light: mobile data, switches and help">
+  <img src="docs/look/dark-home.webp" width="24%" alt="Dark: the hotspot works, and the four modes">
+  <img src="docs/look/dark-more.webp" width="24%" alt="Dark: mobile data, switches and help">
+</p>
 
 ## What makes it different
 
