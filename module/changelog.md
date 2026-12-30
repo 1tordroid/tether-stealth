@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.4.2 (2026-12-30)
+**Improved**
+- ByeDPI is now built from its public source together with this module, with three later fixes of the ByeDPI project. All its options stay the same
+
 ## v1.4.1 (2026-12-30)
 **New**
 - Updates inside the app: it shows "Update available", downloads the whole module, installs it through your root manager and asks for the restart. "Check for updates" is under Help

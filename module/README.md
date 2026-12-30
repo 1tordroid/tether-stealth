@@ -4,7 +4,7 @@
 
 **TTL/HL fix, ByeDPI and optional Cloudflare WARP (WireGuard) for Android hotspot, USB and Bluetooth tethering, with an Auto mode.**
 
-![Version](https://img.shields.io/badge/version-v1.4.1-111827?style=flat&labelColor=0b0f17)
+![Version](https://img.shields.io/badge/version-v1.4.2-111827?style=flat&labelColor=0b0f17)
 ![Arch](https://img.shields.io/badge/arch-arm64--v8a-1f2937?style=flat&labelColor=0b0f17)
 ![Root Managers](https://img.shields.io/badge/root-KSU%20%7C%20KSU--Next%20%7C%20SukiSU%20%7C%20APatch%20%7C%20Magisk-1f2937?style=flat&labelColor=0b0f17)
 ![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-1f2937?style=flat&labelColor=0b0f17)
@@ -74,7 +74,7 @@ The app shows "Update available", downloads the whole module, checks that it com
 ## Compatibility & Testing Transparency
 
 - **Reference device:** OnePlus 12 (`waffle`, arm64, KernelSU-Next / DerpFest). OnePlus 15 and other arm64 devices install as **UNSTABLE** via 3-second Vol-Down override at flash time.
-- **v1.4.1 was tested in Linux network namespaces** (real WireGuard, real `ciadpi`, in both `mksh` and BusyBox `ash`): 226 checks in each shell, plus 23 for the settings file, covering client paths, kill switch, watchdog, IPv6, `ROUTE_MODE=all`, `DPI_SCOPE=all`, settings, app messages, the hotspot start after a restart and cleanup.
+- **v1.4.2 was tested in Linux network namespaces** (real WireGuard, real `ciadpi`, in both `mksh` and BusyBox `ash`): 226 checks in each shell, plus 23 for the settings file, covering client paths, kill switch, watchdog, IPv6, `ROUTE_MODE=all`, `DPI_SCOPE=all`, settings, app messages, the hotspot start after a restart and cleanup.
 - **On a real phone:** OnePlus 12, Android 17, with Wi-Fi as the source. Mobile data as the source, USB tethering, the WebUI page and battery use still need a check. Hotspot and WARP starting by themselves after a restart worked there. That was only tried on Android 17; where Android refuses the call, nothing changes.
 - **Known limitations:**
   - With `ROUTE_MODE=all` and `IPV6_MODE=block`, the phone's own IPv6 traffic stays outside WARP.

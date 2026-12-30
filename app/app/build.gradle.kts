@@ -13,8 +13,8 @@ android {
         applicationId = "com.tordroid.tetherstealth"
         minSdk = 30
         targetSdk = 37
-        versionCode = (findProperty("testCode") as String?)?.toInt() ?: 14100
-        versionName = "1.4.1"
+        versionCode = (findProperty("testCode") as String?)?.toInt() ?: 14200
+        versionName = "1.4.2"
         // Only a test build passes another address
         buildConfigField("String", "UPDATE_URL", "\"${findProperty("updateUrl") ?: "https://github.com/1tordroid/tether-stealth/releases/latest/download/update.json"}\"")
         buildConfigField("String", "CERT_SHA256", "\"${ks.getProperty("certSha256") ?: ""}\"")

@@ -85,7 +85,7 @@
     <string name="data_alert">%1$d percent of your mobile data limit is used</string>
     <string name="check_update">Check for updates</string>
     <string name="update_title">Update available: %s</string>
-    <string name="update_text">The app downloads the whole module, checks that it comes from Tordroid and installs it through your root manager. Your settings stay. A restart finishes it.</string>
+    <string name="update_text">The app downloads the whole module and installs it through your root manager. Your settings stay. A restart finishes it.</string>
     <string name="update">Update</string><string name="exit">Exit</string><string name="update_page">What is new</string>
     <string name="update_none">You have the newest version.</string>
     <string name="update_unknown">GitHub did not answer. Try again later.</string>

@@ -1,7 +1,7 @@
 id=tether_stealth_warp
 name=Tether Stealth
-version=v1.4.1
-versionCode=14100
+version=v1.4.2
+versionCode=14200
 author=Tordroid
 description=Tethering helper for hotspot, USB and Bluetooth: TTL fix, ByeDPI, optional Cloudflare WARP, Auto mode, kill switch and companion app. By Tordroid, tordroid.com, github.com/1tordroid
 updateJson=https://github.com/1tordroid/tether-stealth/releases/latest/download/update.json

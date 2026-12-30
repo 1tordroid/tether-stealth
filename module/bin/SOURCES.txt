@@ -25,7 +25,16 @@ wireguard-go 0.0.20250522 — https://git.zx2c4.com/wireguard-go
            -ldflags "-s -w -X golang.zx2c4.com/wireguard/ipc.socketDirectory=/data/adb/tether_stealth/run/wireguard"
   SHA-256: 032353fe2e80127ef4c682b118ebae00df0c4bea314cc73d751f9c4427b71036
 
-ciadpi (ByeDPI) v0.17.3 — https://github.com/hufrea/byedpi/releases (ciadpi-aarch64)
+ciadpi (ByeDPI) v0.17.3 — https://github.com/hufrea/byedpi
+  Commit:  7efde1b1296eaaa187b70e951894dde17527489c, with three later fixes of the same project:
+           git cherry-pick 856cc487 a3e03026 306b65d4
   License: MIT
-  Build:   the project's own static aarch64 file
-  SHA-256: a1a27de042a46084c78db34cfd9ca2a0dff7c9b3d0574942480f268d54569ca4
+  Build:   Android NDK 30.0.16248370:
+           clang --target=aarch64-linux-android26 -O2 -fPIE -pie -fstack-protector-strong -D_FORTIFY_SOURCE=2
+           -mbranch-protection=standard -std=c99 -D_DEFAULT_SOURCE -I. -include ciadpi-direct.h -w
+           -s -Wl,-z,relro,-z,now -Wl,-z,noexecstack -Wl,-z,max-page-size=16384
+           -o ciadpi packets.c main.c conev.c proxy.c desync.c mpool.c extend.c
+  The script, the three fixes as a patch and ciadpi-direct.h are in the folder build of
+           https://github.com/1tordroid/tether-stealth
+           ciadpi-direct.h calls the kernel directly, as the project's own static file does
+  SHA-256: 6fa34020e4afa11fcc81bda1584cd80248859154a63adeb527e6ab84119f423d
