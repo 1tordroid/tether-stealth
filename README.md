@@ -20,9 +20,9 @@
   <img src="docs/look/dark-more.webp" width="24%" alt="Dark: mobile data, switches and help">
 </p>
 
-## Know your plan
+## Made for unlimited plans
 
-Gives shared traffic a fixed TTL. Your plan's fair-use limit still counts, and the data meter helps you stay inside it. Your plan's terms may limit tethering, so please check yours.
+For people who share their own unlimited data and stay inside the fair-use limit. Some providers slow the speed down when they notice a hotspot. Tether Stealth is made to keep your provider from noticing it, so that your speed is not cut for sharing. The data meter warns you before your limit. It depends on the provider, so we can't promise it for everyone. Your plan's terms may limit tethering, so please check yours.
 
 ## What makes it different
 
