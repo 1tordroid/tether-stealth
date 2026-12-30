@@ -19,7 +19,7 @@
 - One choice instead of two switches: Auto, ByeDPI, WARP or Off, in the app, on the module page and with `tsctl mode`
 - Auto stays with ByeDPI while a few test sites open, and uses WARP while one of them does not. It checks every half hour and after a change of network
 - Bluetooth tethering is covered too
-- Tested next to a VPN app: both run at the same time in every mode
+- Runs next to your own VPN app in every mode. Checked in a simulated network, not on a phone yet
 
 **Changed**
 - ByeDPI is the default for new installations, so no WARP account is created until you choose WARP or Auto. An update keeps your setting
