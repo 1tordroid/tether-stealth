@@ -11,7 +11,7 @@
   <a href="https://github.com/1tordroid/tether-stealth/releases"><img src="https://tordroid.com/badge/tether-stealth.svg" alt="Downloads till date"></a>
 </p>
 
-<p align="center"><a href="https://github.com/1tordroid/tether-stealth/releases/latest"><b>Download</b></a> · <a href="#install">Install</a> · <a href="module/changelog.md">What is new</a> · <a href="https://github.com/1tordroid/tether-stealth/issues">Report a problem</a> · <a href="https://tordroid.com">tordroid.com</a></p>
+<p align="center"><a href="https://github.com/1tordroid/tether-stealth/releases/latest"><b>Download</b></a> · <a href="#install">Install</a> · <a href="module/changelog.md">What is new</a> · <a href="https://github.com/1tordroid/tether-stealth/issues">Report a problem</a> · <a href="https://tordroid.com/tether-stealth/">Website</a></p>
 
 <p align="center">
   <img src="docs/look/light-home.webp" width="24%" alt="Light: the hotspot works, and the four modes">
@@ -20,9 +20,9 @@
   <img src="docs/look/dark-more.webp" width="24%" alt="Dark: mobile data, switches and help">
 </p>
 
-## Made for unlimited plans
+## Know your plan
 
-Some plans count hotspot data separately or slow it down, even when the phone's own data is unlimited. Tether Stealth gives shared traffic the same TTL as the phone's own, one common sign used to tell them apart. Your plan's fair-use limit still counts, and the data meter helps you stay inside it. Results depend on the carrier, and your plan's terms may limit tethering.
+Gives shared traffic a fixed TTL. Your plan's fair-use limit still counts, and the data meter helps you stay inside it. Your plan's terms may limit tethering, so please check yours.
 
 ## What makes it different
 
