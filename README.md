@@ -15,7 +15,7 @@ For people who share their own unlimited data and stay inside the fair-use limit
   <a href="https://github.com/1tordroid/tether-stealth/releases"><img src="https://tordroid.com/badge/tether-stealth.svg" alt="Downloads till date"></a>
 </p>
 
-<p align="center"><a href="https://github.com/1tordroid/tether-stealth/releases/latest"><b>Download</b></a> · <a href="#install">Install</a> · <a href="module/changelog.md">What is new</a> · <a href="https://github.com/1tordroid/tether-stealth/issues">Report a problem</a> · <a href="https://tordroid.com/tether-stealth/">Website</a></p>
+<p align="center"><a href="https://github.com/1tordroid/tether-stealth/releases/latest"><b>Download</b></a> · <a href="#install">Install</a> · <a href="module/changelog.md">What is new</a> · <a href="https://github.com/1tordroid/tether-stealth/issues">Report a problem</a> · <a href="https://tordroid.com/tether-stealth/">Website</a> · <a href="https://t.me/TordroidTetherStealth">News channel</a></p>
 
 <p align="center">
   <img src="docs/look/light-home.webp" width="24%" alt="Light: the hotspot works, and the four modes">
